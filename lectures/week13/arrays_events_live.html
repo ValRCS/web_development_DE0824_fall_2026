@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Week 13 — Array and event live coding</title>
+    <script src="arrays_events_live.js" defer></script>
+    <style>
+        body { font: 1rem/1.6 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; overflow-wrap: anywhere; }
+        input, button { font: inherit; margin: .25rem 0; padding: .35rem; max-width: 100%; box-sizing: border-box; }
+        button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #005ea8; outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <p><a href="javascript_arrays.html">Week 13 lecture</a> · <a href="arrays_events_live.js">JavaScript source</a></p>
+    <h1>My Book Catalogue</h1>
+    <p>A small example for live coding and modification. The data exists only in memory.</p>
+    <form id="book-form">
+        <label for="book-title">Book title:</label>
+        <input id="book-title" type="text" required>
+        <button type="submit">Add book</button>
+    </form>
+    <p>Collection size: <span id="book-count">0</span></p>
+    <ul id="book-list"></ul>
+    <button id="remove-last" type="button">Remove last</button>
+    <button id="clear-books" type="button">Clear all</button>
+    <p id="catalogue-status" role="status">Ready.</p>
+    <noscript>Enable JavaScript to run this example.</noscript>
+</body>
+</html>

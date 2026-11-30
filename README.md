@@ -54,6 +54,8 @@ Instructor-facing Markdown plans accompany the student HTML lectures. The standa
 | 13 | [Arrays and input events](lectures/week13/javascript_arrays.html) | [Week 13 instructor notes](lectures/week13/instructor_notes.md) |
 | 14 | [Objects and JSON](lectures/week14/javascript_objects_json.html) | [Week 14 instructor notes](lectures/week14/instructor_notes.md) |
 
+Week 13 also includes a [minimal live-coding application](lectures/week13/arrays_events_live.html) and its [JavaScript source](lectures/week13/arrays_events_live.js) for independent practice.
+
 The Week 13 legacy filename `week13_live_coding_outline.md` remains as a link to the canonical guide. Student-facing lectures remain available on the [course homepage](index.html).
 
 ## Previous course repository

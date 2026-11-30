@@ -14,20 +14,37 @@ h2{margin-top:3rem;border-bottom:2px solid var(--border);padding-bottom:.3rem;sc
 pre{background:var(--code);padding:1rem;overflow:auto;line-height:1.5;margin:0}code{font-family:Consolas,"Courier New",monospace}p code,li code,td code{background:var(--code);padding:.1rem .25rem}
 .example,.demo,.note,.checkpoint,.warning{background:white;border:1px solid var(--border);border-radius:.55rem;margin:1.2rem 0;padding:1rem}.example{padding:0;overflow:hidden}.example h3{background:var(--soft);margin:0;padding:.7rem 1rem;font-size:1.05rem}.example p{padding:0 1rem}.note,.checkpoint,.warning{border-left:5px solid var(--accent)}.checkpoint{background:#edf8f1}.warning{background:#fff8e7;border-left-color:#b46a00}
 table{border-collapse:collapse;width:100%;background:white}td,th{border:1px solid var(--border);padding:.6rem;text-align:left}th{background:var(--soft)}li{margin:.5rem 0}footer{border-top:1px solid var(--border);background:white;padding:1.5rem 1rem;color:var(--muted)}
-button,input{font:inherit;padding:.45rem .8rem}button{background:var(--accent);color:white;border:0;border-radius:.3rem;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b46a00;outline-offset:2px}.secondary{background:#435b72}.form-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.form-row input{flex:1;min-width:12rem}.result{background:var(--soft);padding:.8rem;min-height:2.8rem}.small{color:var(--muted)}.array-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.array-cell{background:var(--soft);border:1px solid #b6cddd;padding:.7rem;text-align:center;border-radius:.3rem}.array-cell strong{display:block}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.flow span{background:var(--soft);padding:.5rem;border-radius:.3rem}.catalogue li{padding:.35rem}.catalogue li:nth-child(even){background:var(--soft)}.hero-placeholder{border:1px dashed #a3bed3;background:var(--soft);border-radius:.5rem;padding:1rem;color:var(--muted)}
+button,input{font:inherit;padding:.45rem .8rem}button{background:var(--accent);color:white;border:0;border-radius:.3rem;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b46a00;outline-offset:2px}.secondary{background:#435b72}.form-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.form-row input{flex:1;min-width:12rem}.result{background:var(--soft);padding:.8rem;min-height:2.8rem}.small{color:var(--muted)}.array-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.array-cell{background:var(--soft);border:1px solid #b6cddd;padding:.7rem;text-align:center;border-radius:.3rem}.array-cell strong{display:block}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.flow span{background:var(--soft);padding:.5rem;border-radius:.3rem}.catalogue li{padding:.35rem}.catalogue li:nth-child(even){background:var(--soft)}
 @media(max-width:650px){table{display:block;overflow:auto}.array-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Week 13: responsive demonstrations and keyboard-friendly controls. */
+.array-grid.dynamic{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.array-cell{overflow-wrap:anywhere}.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+button:disabled{opacity:.55;cursor:not-allowed}select{font:inherit;padding:.45rem .8rem;max-width:100%}select:focus-visible{outline:3px solid #b46a00;outline-offset:2px}
+.form-row input{min-width:min(100%,12rem)}.demo{overflow-wrap:anywhere}.result{overflow-wrap:anywhere;white-space:pre-wrap}
+.flow-diagram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;list-style:none;padding:0;counter-reset:step}
+.flow-diagram li{position:relative;background:var(--soft);border:1px solid #b6cddd;border-radius:.4rem;padding:.7rem;min-width:0}
+.flow-diagram li:not(:last-child)::after{content:"→";position:absolute;left:100%;width:1.6rem;text-align:center;top:50%;transform:translateY(-50%);color:var(--dark);font-weight:bold}
+.flow-diagram strong{display:block}.event-log{max-height:14rem;overflow:auto;min-height:2rem;padding-left:1.8rem}
+details{margin:1rem 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.flow-diagram{grid-template-columns:1fr;gap:1rem}.flow-diagram li:not(:last-child)::after{content:"↓";left:50%;top:100%;width:auto;transform:translateX(-50%);line-height:1rem}}
 </style>
 <script defer src="javascript_arrays.js"></script>
 </head>
-<body>
+<body id="top">
 <header><div><p>DE0824 Web Development · Week 13</p><h1>JavaScript: Arrays, Collections and Input Events</h1><p>From several values in memory to an interactive digital library: store, iterate, display, and update a collection.</p></div></header>
-<nav aria-label="Course navigation"><div><a href="../../index.html">Course home</a><a href="../week12/javascript_functions_events.html">Week 12 functions and events</a><a href="#arrays">Arrays</a><a href="#iteration">Iteration</a><a href="#rendering">DOM rendering</a><a href="#events">Input events</a><a href="#application">Application</a><a href="#practice">Practice</a><a href="#references">References</a></div></nav>
+<nav aria-label="Course navigation"><div><a href="../../index.html">Course home</a><a href="../week12/javascript_functions_events.html">Week 12 functions and events</a><a href="#arrays">Arrays</a><a href="#iteration">Iteration</a><a href="#rendering">DOM rendering</a><a href="#events">Input events</a><a href="#application">Application</a><a href="#debugging">Debugging</a><a href="#practice">Practice</a><a href="arrays_events_live.html">Live coding</a><a href="../week14/javascript_objects_json.html">Week 14</a><a href="#references">References</a></div></nav>
 <main>
-<div class="hero-placeholder" role="note"><strong>Week 13 hero artwork:</strong> reserved for the course's Old Riga and Daugava illustration, with array indices and an HTML list in the foreground. No image has been added yet.</div>
+<!-- Week 13 hero image: insert here when the artwork is committed to img/week13. -->
 <p class="note"><strong>Connection to Weeks 9–12:</strong> You already know values and variables, conditions, loops, functions, DOM selection, and click events. This week you will store <em>multiple</em> values in an array, process them with loops, and update the page when someone enters data. Next week we will represent structured records using objects and JSON.</p>
 <p class="checkpoint"><strong>Learning goals:</strong> create an array; explain indices and <code>length</code>; use <code>push()</code> and <code>pop()</code>; iterate using <code>for</code> and <code>for...of</code>; render elements using <code>createElement()</code> and <code>textContent</code>; handle <code>input</code> and <code>submit</code>; and debug data/DOM synchronization errors.</p>
+<p><a href="arrays_events_live.html">Open the small live-coding application</a> (separate HTML and JavaScript files, ideal for copying and modifying).</p>
+<noscript><p class="warning">JavaScript is disabled. The explanations and code examples remain readable, but the interactive demonstrations require JavaScript.</p></noscript>
 <h2>1. Why collections?</h2>
 <p>A library catalogue has many titles. Writing a different variable for each title is difficult to maintain. An <strong>array</strong> is an ordered collection of values stored under one variable. We begin with strings; Week 14 will introduce records containing several fields.</p>
+<div class="example"><h3>Recall Week 12: state and rendering</h3><pre><code>let clickCount = 0;
+function renderCount() {
+    output.textContent = "Clicks: " + clickCount;
+}</code></pre><p>In Week 12, the variable <code>clickCount</code> held the current number. This week <code>books</code> holds the current collection. Both are examples of <strong>application state</strong>: data that represents the current situation. A rendering function turns that data into something visible.</p></div>
 <section aria-labelledby="arrays"><h2 id="arrays">2. Arrays: one variable, several values</h2>
 <div class="example"><h3>Create an array and inspect it</h3><pre><code>const books = ["Hamlet", "Faust", "Mērnieku laiki"];
 console.log(books[0]);     // Hamlet
@@ -42,7 +59,30 @@ books[1] = "The Odyssey"; // Replace an element
 const removed = books.pop(); // Remove and return last
 console.log(removed);      // The Trial</code></pre></div>
 <p><code>push()</code> and <code>pop()</code> <strong>mutate</strong> the existing array. A <code>const</code> variable cannot be reassigned to a different array, but the array it refers to can still be changed.</p>
-<p class="checkpoint"><strong>Predict:</strong> After the example above, what are <code>books[1]</code>, <code>books.length</code>, and <code>books[books.length - 1]</code>? Check in the Console.</p></section>
+<p class="checkpoint"><strong>Predict:</strong> After the example above, what are <code>books[1]</code>, <code>books.length</code>, and <code>books[books.length - 1]</code>? Check in the Console.</p>
+<div class="demo">
+<h3>Try it: interactive array explorer</h3>
+<p>Predict the next array before pressing a button. This explorer has its own array, independent of the catalogue below.</p>
+<div id="explorer-cells" class="array-grid dynamic"><div class="array-cell"><small>Index 0</small><strong>Hamlet</strong></div><div class="array-cell"><small>Index 1</small><strong>Faust</strong></div><div class="array-cell"><small>Index 2</small><strong>Mērnieku laiki</strong></div></div>
+<p id="explorer-summary" role="status">Length: 3 · Last index: 2</p>
+<div class="controls"><button type="button" id="explorer-push">push("The Trial")</button><button type="button" id="explorer-pop">pop()</button><button type="button" id="explorer-replace">Replace index 1</button><button type="button" id="explorer-clear" class="secondary">Clear</button><button type="button" id="explorer-reset" class="secondary">Reset</button></div>
+<p><strong>Last operation:</strong> <code id="explorer-operation">Initial array</code></p>
+<p><strong>Current array:</strong> <code id="explorer-array">["Hamlet", "Faust", "Mērnieku laiki"]</code></p>
+<p class="small">The explorer disables replacement when index 1 does not exist. Calling <code>pop()</code> on an empty array returns <code>undefined</code>. Repeated titles are allowed.</p>
+</div>
+<details class="note"><summary>Optional: assignment versus copying</summary>
+<p>Assigning an array to a second variable does not create another array. Both variables refer to the same array.</p>
+<div class="example"><pre><code>const a = ["Hamlet", "Faust"];
+const b = a;
+b.push("The Trial");
+console.log(a.length); // 3</code></pre></div>
+<p>Spread syntax creates a separate, shallow copy. It is sufficient for our array of strings.</p>
+<div class="example"><pre><code>const original = ["Hamlet", "Faust"];
+const copy = [...original];
+copy.push("The Trial");
+console.log(original.length); // 2</code></pre></div>
+<p>The catalogue uses a copy to preserve its original sample titles for Reset. When Week 14 introduces nested objects, a shallow copy will still share references to those nested objects.</p></details>
+</section>
 <section aria-labelledby="iteration"><h2 id="iteration">3. Process every item with a loop</h2>
 <p>Week 11 introduced <code>for</code> loops. Now the counter is an array index, rather than a year.</p>
 <div class="example"><h3>Index-based iteration</h3><pre><code>for (let i = 0; i &lt; books.length; i++) {
@@ -52,10 +92,30 @@ console.log(removed);      // The Trial</code></pre></div>
     console.log(book);
 }</code></pre></div>
 <p>Use <code>for</code> when you need the index; use <code>for...of</code> when you only need each value. <code>for...of</code> is a new loop syntax, not an array method. We will leave methods such as <code>map()</code>, <code>filter()</code>, and <code>reduce()</code> for later study.</p>
+<div class="example"><h3>Combine arrays and accumulators: average publication year</h3><pre><code>const publicationYears = [1895, 1920, 1936, 2005];
+let total = 0;
+
+for (const year of publicationYears) {
+    total += year;
+}
+
+const average = total / publicationYears.length;
+console.log(average); // 1939</code></pre><p>This example assumes a nonempty array. If it is empty, do not divide by zero. The average is a simple arithmetic exercise, not a claim about a historical corpus.</p></div>
+<div class="example"><h3>Combine arrays and conditions: count early publications</h3><pre><code>let earlyCount = 0;
+
+for (const year of publicationYears) {
+    if (year &lt; 1900) {
+        earlyCount++;
+    }
+}
+
+console.log(earlyCount); // 1</code></pre><p>Change the threshold to 1930 and predict the result. The loop examines every year, but the condition controls which years are counted.</p></div>
 <p class="checkpoint"><strong>Predict:</strong> How many lines print for an empty array <code>[]</code>? What happens if the condition is <code>i &lt;= books.length</code>?</p></section>
 <section aria-labelledby="rendering"><h2 id="rendering">4. From an array to the DOM</h2>
 <p>The array exists in JavaScript memory. The user sees HTML elements in the browser. These are <strong>not automatically synchronized</strong>: changing the array does not by itself change the visible page.</p>
-<div class="flow" aria-label="Data rendering sequence"><span>Array in memory</span> → <span>renderBooks()</span> → <span>DOM list elements</span> → <span>Visible page</span></div>
+<ol class="flow-diagram" aria-label="Data rendering sequence">
+<li><strong>1. Data</strong> Array in memory</li><li><strong>2. Render</strong> <code>renderBooks()</code></li><li><strong>3. DOM</strong> New list elements</li><li><strong>4. Display</strong> Browser shows list</li>
+</ol>
 <div class="example"><h3>HTML target</h3><pre><code>&lt;ul id="book-list"&gt;&lt;/ul&gt;</code></pre></div>
 <div class="example"><h3>Render the current collection</h3><pre><code>const list = document.querySelector("#book-list");
 
@@ -71,18 +131,58 @@ function renderBooks() {
 
 renderBooks();</code></pre></div>
 <p><code>replaceChildren()</code> clears the previous display. <code>createElement()</code> creates a new DOM element; <code>textContent</code> inserts plain text; <code>append()</code> adds it to the list. Avoid inserting user-entered strings through <code>innerHTML</code>.</p>
+<div class="example"><h3>Intermediate checkpoint: a familiar click event</h3><pre><code>&lt;button id="add-sample" type="button"&gt;Add sample&lt;/button&gt;</code></pre><pre><code>function addSample() {
+    books.push("The Trial");
+    renderBooks();
+}
+
+document.querySelector("#add-sample")
+    .addEventListener("click", addSample);</code></pre><p>Try this in your own small page before adding a form. What happens if you omit <code>renderBooks()</code>? Which line changes data, and which line changes the DOM?</p></div>
 <p class="warning"><strong>Debugging:</strong> Remove <code>list.replaceChildren()</code> and call <code>renderBooks()</code> twice. Why are titles duplicated? Restore the line and inspect the DOM in Developer Tools → Elements.</p></section>
 <section aria-labelledby="events"><h2 id="events">5. Reading user input and handling events</h2>
 <p>Week 12 introduced <code>click</code>. A text field also produces <code>input</code> events while its value changes. A <code>change</code> event typically fires when the user commits a change; its timing depends on the control. A form produces a <code>submit</code> event when submitted, including when Enter is pressed in a suitable single-line field.</p>
 <table><thead><tr><th>Event</th><th>Typical use</th></tr></thead><tbody><tr><td><code>input</code></td><td>Update a live preview or character count as someone types</td></tr><tr><td><code>change</code></td><td>React when a control's value is committed</td></tr><tr><td><code>submit</code></td><td>Process and validate a form entry</td></tr></tbody></table>
-<div class="demo"><h3>Try it: live character count</h3><label for="preview-input">Type a catalogue title</label><div class="form-row"><input id="preview-input" type="text" placeholder="Type here..."><output id="preview-count" for="preview-input">0 characters</output></div><p class="small">The <code>input</code> listener updates the count without submitting a form.</p></div>
+<div class="demo"><h3>Try it: live text length</h3><label for="preview-input">Type a catalogue title</label><div class="form-row"><input id="preview-input" type="text" placeholder="Type here..."><output id="preview-count" for="preview-input">0 code units</output></div><p class="small">The <code>input</code> listener updates the length without submitting a form.</p></div>
 <div class="example"><h3>Input event</h3><pre><code>const previewInput = document.querySelector("#preview-input");
 const previewCount = document.querySelector("#preview-count");
 
+function updatePreview() {
+    previewCount.textContent =
+        previewInput.value.length + " code units";
+}
+
+previewInput.addEventListener("input", updatePreview);</code></pre></div>
+<p>This is the named handler pattern from Week 12. A function used only once can also be written directly in the listener registration:</p>
+<div class="example"><pre><code>// Alternative to the named handler above (do not register both).
 previewInput.addEventListener("input", function () {
     previewCount.textContent =
-        previewInput.value.length + " characters";
+        previewInput.value.length + " code units";
 });</code></pre></div>
+<details class="note"><summary>Optional DH note: Unicode and text length</summary>
+<p>JavaScript's string <code>length</code> measures UTF-16 code units, not necessarily visible characters. Try <code>"Rīga".length</code> (4) and <code>"📚".length</code> (2). A visually identical accented letter can also have different Unicode representations. This distinction matters in computational text analysis.</p></details>
+<div class="demo">
+<h3>Try it: native browser event laboratory</h3>
+<p>Type a title, move focus to another control, change the language, then submit. Observe which events the browser actually dispatches. Press Enter in the title field to compare keyboard submission.</p>
+<form id="event-form">
+<label for="event-title">Title</label>
+<div class="form-row"><input id="event-title" type="text" autocomplete="off"></div>
+<label for="event-language">Language</label>
+<div class="form-row"><select id="event-language"><option>Latvian</option><option>English</option><option>German</option></select><button type="submit">Submit form</button></div>
+</form>
+<p><strong>Event log (newest first; last 10 events):</strong></p>
+<ol id="event-log" class="event-log"></ol>
+<p id="event-status" class="small" role="status">No events yet.</p>
+<button type="button" id="event-clear" class="secondary">Clear log</button>
+<p class="small">The log records real <code>input</code>, <code>change</code> and <code>submit</code> events. Text fields normally commit changes when they lose focus; a select commits when an option changes. The form's normal navigation is prevented.</p>
+</div>
+<div class="example"><h3>Observe two event types on one field</h3><pre><code>function reportInput() {
+    console.log("input:", titleInput.value);
+}
+function reportChange() {
+    console.log("change:", titleInput.value);
+}
+titleInput.addEventListener("input", reportInput);
+titleInput.addEventListener("change", reportChange);</code></pre><p>In this snippet, <code>titleInput</code> is a previously selected text field. The complete event laboratory is in the lecture script.</p></div>
 <div class="example"><h3>Form submission</h3><pre><code>&lt;form id="book-form"&gt;
     &lt;label for="book-title"&gt;Book title&lt;/label&gt;
     &lt;input id="book-title" type="text" required&gt;
@@ -91,7 +191,7 @@ previewInput.addEventListener("input", function () {
 <div class="example"><h3>Validate, update the array, then render</h3><pre><code>const form = document.querySelector("#book-form");
 const titleInput = document.querySelector("#book-title");
 
-form.addEventListener("submit", function (event) {
+function addBook(event) {
     event.preventDefault(); // Stay on this page
 
     const title = titleInput.value.trim();
@@ -102,19 +202,25 @@ form.addEventListener("submit", function (event) {
     books.push(title);
     renderBooks();
     titleInput.value = "";
-});</code></pre></div>
+}
+
+form.addEventListener("submit", addBook);</code></pre></div>
+<p>The browser supplies an <code>event</code> argument to the handler. Calling <code>event.preventDefault()</code> cancels the normal form action, rather than cancelling the event itself.</p>
 <p>The browser may reject an empty required field before a <code>submit</code> event fires. The JavaScript <code>trim()</code> check additionally rejects whitespace-only titles. <code>preventDefault()</code> prevents the form's usual navigation/reload.</p></section>
 <section aria-labelledby="application"><h2 id="application">6. Interactive mini digital library</h2>
 <p>This demonstration uses the same ideas as the examples above. Try adding titles with the button or Enter, removing the last title, clearing the collection, and resetting it. Notice that every action updates the <strong>array first</strong>, then calls the rendering function.</p>
 <div class="demo">
 <h3>Mini Digital Library Catalogue</h3>
 <form id="book-form"><label for="book-title">Book title</label><div class="form-row"><input id="book-title" type="text" placeholder="e.g. The Trial" required><button type="submit">Add title</button></div></form>
-<p><strong>Collection size:</strong> <output id="book-count">3</output></p>
-<ul id="book-list" class="catalogue" aria-live="polite"><li>Hamlet</li><li>Faust</li><li>Mērnieku laiki</li></ul>
+<p><strong>Collection size:</strong> <span id="book-count">3</span></p>
+<ul id="book-list" class="catalogue"><li>Hamlet</li><li>Faust</li><li>Mērnieku laiki</li></ul>
+<p id="book-empty" hidden>No titles yet. Add one above.</p>
 <div class="form-row"><button id="remove-last" type="button" class="secondary">Remove last</button><button id="clear-books" type="button" class="secondary">Clear all</button><button id="reset-books" type="button">Reset sample</button></div>
 <p id="catalogue-status" class="small" role="status">Ready.</p>
 </div>
 <p class="checkpoint"><strong>Inspect:</strong> Add a title, then open Developer Tools → Elements. Locate the new <code>&lt;li&gt;</code>. Next remove the last title. Which part of the program changes the array? Which part changes the DOM?</p>
+<p class="note"><strong>Where is the data stored?</strong> The collection exists in JavaScript memory only. Reloading the page restores the original sample titles; nothing is saved in browser storage, a file, or a database.</p>
+<p><a href="arrays_events_live.html">Open the minimal catalogue for live coding and independent exercises</a>. It contains only the core application; the explorer and event lab are separate lecture demonstrations.</p>
 <p><strong>Implementation detail:</strong> The live demo uses a separate, deferred <a href="javascript_arrays.js">JavaScript file</a>. Read it after studying the smaller examples. Its <code>renderBooks()</code> function is shared by the event handlers, avoiding duplicated DOM-update logic.</p></section>
 <section aria-labelledby="debugging"><h2 id="debugging">7. Debugging collections and events</h2>
 <table><thead><tr><th>Symptom</th><th>Likely cause</th><th>What to inspect</th></tr></thead><tbody>
@@ -127,27 +233,43 @@ form.addEventListener("submit", function (event) {
 </tbody></table>
 <p>Use <code>console.log(books)</code> to inspect the data, the Elements panel to inspect the DOM, and breakpoints in the Sources panel to follow event handlers.</p></section>
 <section aria-labelledby="practice"><h2 id="practice">8. Exercises and checkpoints</h2>
+<h3>A. Predict and explain</h3>
 <ol>
-<li><strong>Required:</strong> Starting with the live example, add a fourth title and predict the resulting array length and final index.</li>
-<li><strong>Required:</strong> Modify the initial array to contain three titles of your choice, then verify that the page renders all three.</li>
-<li><strong>Required:</strong> Explain why <code>books.push(title)</code> alone does not update the list. Identify the line that refreshes it.</li>
-<li><strong>Required:</strong> Add a title using Enter, try submitting whitespace, remove the last title, and clear the collection. Describe the behavior.</li>
-<li><strong>Optional:</strong> Add an empty-collection message when <code>books.length === 0</code>.</li>
-<li><strong>Optional:</strong> Add a search field that shows matching titles without deleting them from the original array.</li>
-<li><strong>Optional:</strong> Remove an individual title. Investigate <code>indexOf()</code> and <code>splice()</code> after mastering the core lesson.</li>
+<li>Start with <code>["Hamlet", "Faust"]</code>. Predict the result of <code>push("The Trial")</code>, <code>pop()</code>, and assignment to index 0. What is the final length and last index?</li>
+<li>Explain why the index-based loop uses <code>i &lt; books.length</code>, not <code>i &lt;= books.length</code>.</li>
+<li>Predict the early-publication count for the threshold 1930, then check in the Console.</li>
 </ol>
+<h3>B. Required: modify and implement</h3>
+<p>Copy <a href="arrays_events_live.html">arrays_events_live.html</a> and <a href="arrays_events_live.js">arrays_events_live.js</a> into the same local folder. Open the HTML in your browser and edit the JavaScript. Keep the two filenames unchanged.</p>
+<ol>
+<li>Replace the three initial titles. Verify the list and count. Add a fourth title with Enter, remove it, then test whitespace-only input and clearing the list.</li>
+<li>Add a <strong>Show first title</strong> button and a named click handler. Display <code>books[0]</code> in the status paragraph, or an appropriate message if the array is empty.</li>
+<li>Write a function <code>containsTitle(title)</code> using a loop and an <code>if</code> statement. Return <code>true</code> if a matching title is found, otherwise <code>false</code>. Use it in the submit handler to reject exact duplicates. Do not remove the whitespace validation.</li>
+<li>Temporarily omit <code>renderBooks()</code> after adding a title. Compare the array in Console with the DOM in Elements, then restore the line and explain the bug.</li>
+</ol>
+<details class="note"><summary>Self-check after attempting the exercises</summary>
+<p>For A1 the array ends with two elements and the last index is 1; the popped value is "The Trial". For A3 the count is 2. For B2 test both an empty and nonempty array. For B3 an exact duplicate should leave the count unchanged, while a different title should be added normally.</p>
+</details>
+<h3>C. Optional challenges</h3>
+<ul>
+<li>Add an independent search field and display only matching titles without deleting them from the original array. Use a loop, <code>toLowerCase()</code> and string <code>includes()</code>.</li>
+<li>Sort the titles alphabetically; investigate <code>sort()</code> and explain whether the original array changes. For Latvian text, investigate locale-aware comparison as further study.</li>
+<li>Remove a chosen title using <code>indexOf()</code> and <code>splice()</code>. Check for the not-found result <code>-1</code> before removing anything.</li>
+</ul>
 <p class="checkpoint"><strong>Exit question:</strong> A user submits a new book title. Describe the complete sequence: HTML input → event → JavaScript array → rendering function → DOM → visible browser result.</p></section>
 <section aria-labelledby="next"><h2 id="next">9. Looking ahead: structured records</h2>
-<p>Today an array stores strings such as <code>"Hamlet"</code>. A real catalogue also needs author, year, and other metadata. In Week 14 we will represent each book as an <strong>object</strong>, store objects in arrays, and explore JSON as a way to exchange structured data.</p></section>
+<p>Today an array stores strings such as <code>"Hamlet"</code>. A real catalogue also needs author, year, and other metadata. In Week 14 we will represent each book as an <strong>object</strong>, store objects in arrays, and explore JSON as a way to exchange structured data. <a href="../week14/javascript_objects_json.html">Continue to Week 14: Objects and JSON.</a></p></section>
 <section aria-labelledby="references"><h2 id="references">10. References</h2>
 <ul>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections">MDN — Indexed collections</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN — Array reference</a></li>
 <li><a href="https://javascript.info/array">JavaScript.info — Arrays</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event">MDN — Input event</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event">MDN — Change event</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length">MDN — String length</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event">MDN — Submit event</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren">MDN — replaceChildren()</a></li>
 </ul></section>
 </main>
-<footer><div><p>RTU · DE0824 Web Development · Fall 2026</p><p><a href="../../index.html">Course home</a> · <a href="../week12/javascript_functions_events.html">Previous week</a> · <a href="#top" onclick="window.scrollTo(0,0);return false;">Back to top</a></p></div></footer>
+<footer><div><p>RTU · DE0824 Web Development · Fall 2026</p><p><a href="../../index.html">Course home</a> · <a href="../week12/javascript_functions_events.html">Previous week</a> · <a href="../week14/javascript_objects_json.html">Next week</a> · <a href="#top">Back to top</a></p></div></footer>
 </body></html>
