@@ -16,3 +16,19 @@ book.language = "lv";         // Update a property
 console.log(book.language);    // lv
 //let's print text
 console.log(book.text);        // Mērnieku laiki is a novel by Latvian authors Reinis and Matīss Kaudzītes, published in 1879. It is considered one of the most important works of Latvian literature and is known for its realistic portrayal of rural life in Latvia during the 19th century.
+
+//we can use bracket notation to access properties with spaces or special characters in their names
+const person = {
+    "first name": "John",
+    "last name": "Someone",
+    age: 30
+};
+console.log(person["first name"]);   // John
+console.log(person["last name"]);    // Someone
+console.log(person["age"]);          // 30
+//for age we could also use . notation
+console.log(person.age);          // 30
+
+//a big advantage of bracket notation is that we can use variables to access properties
+const propertyName = "age";
+console.log(person[propertyName]);   // 30
